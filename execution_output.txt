@@ -1,0 +1,52 @@
+========================================================================
+          INTELLIGENT COURIER PLANNING SYSTEM
+========================================================================
+
+1. SORTED PARCELS (deadline ascending, priority descending)
+P102: destination=B, weight=3, priority=7, deadline=1
+P104: destination=D, weight=2, priority=6, deadline=1
+P101: destination=A, weight=4, priority=9, deadline=2
+P106: destination=A, weight=3, priority=5, deadline=2
+P103: destination=C, weight=5, priority=10, deadline=3
+P105: destination=E, weight=6, priority=8, deadline=4
+
+2. OPTIMAL PACKING PLAN (capacity=12)
+Load P102 -> B (weight=3, priority=7)
+Load P104 -> D (weight=2, priority=6)
+Load P101 -> A (weight=4, priority=9)
+Load P106 -> A (weight=3, priority=5)
+Total loaded weight: 12/12
+Total priority score: 27
+DP optimum value: 27
+
+3. DIJKSTRA SHORTEST PATHS FROM DEPOT
+Depot -> A: distance=4, path=Depot -> A
+Depot -> B: distance=6, path=Depot -> A -> B
+Depot -> D: distance=10, path=Depot -> A -> D
+
+4. NEAREST-NEIGHBOR DELIVERY ROUTE
+Depot -> A -> B -> D -> A -> Depot
+Total route distance (including return to depot): 20
+
+5. EXECUTION TIMES
+Merge Sort:       0.012 ms
+Knapsack DP:      0.020 ms
+Route planning:   0.034 ms
+
+PERFORMANCE TESTING
+------------------------------------------------------------------------
+   Parcels      Sort (ms)     Knapsack (ms)    Locations
+        10          0.012             0.147           15
+        30          0.040             0.627           15
+        60          0.088             0.732           15
+       100          0.154             1.253           15
+
+6. COMPLEXITY SUMMARY
+Merge Sort: O(n log n) time, O(n) auxiliary space
+Knapsack DP: O(nW) time and O(nW) space
+Dijkstra: O((V + E) log V) with adjacency list and heap
+Nearest Neighbor: O(k^2) selection steps, plus shortest-path runs
+  where k is the number of distinct delivery locations.
+
+Note: This prototype optimizes total priority within capacity.
+It does not yet enforce deadline feasibility against travel time.
